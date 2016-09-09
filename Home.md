@@ -23,7 +23,6 @@ Flask
 ```python
 from flask import Flask
 app = Flask(__name__)
-app.config['DEBUG'] = True
 
 @app.route("/")
 def hello():
@@ -33,13 +32,14 @@ if __name__ == "__main__":
     app.run()
 ```
 
-> This is *not* enough to host this application on heroku because it won't allow the host|port to resolve. To fix the problem we need to update the code to include host|port. You can see a working heroku example [here](http://virantha.com/2013/11/14/starting-a-simple-flask-app-with-heroku/). Heroku exposes a `PORT` variable that can be used to bind to the right port. It changes everytime time you deploy because heroku gives out dynamic ports.
+> This is *not* enough to host this application on heroku because it won't allow the host|port to resolve. To fix the problem we need to update the code to include host|port. You can see a working heroku example [here](http://virantha.com/2013/11/14/starting-a-simple-flask-app-with-heroku/). Heroku exposes a `PORT` variable that can be used to bind to the right port. It changes everytime time you deploy because heroku gives out dynamic ports. Also, turn on debug so if something goes wrong it is easy to see.
 
 ```python
 import os
 from flask import Flask
 
 app = Flask(__name__)
+app.config['DEBUG'] = True
 
 @app.route("/")
 def hello():
