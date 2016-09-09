@@ -17,7 +17,7 @@
 Flask
 ```
 
-### hello_world.py
+### hello_app.py
 > The python file contains all the code needed to produce a simple single-page python web application. The source code is going to be shamelessly robbed from the [flask tutorial page](http://flask.pocoo.org). 
 
 ```python
